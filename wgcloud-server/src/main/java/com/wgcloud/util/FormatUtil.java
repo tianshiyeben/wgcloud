@@ -55,7 +55,9 @@ public class FormatUtil {
 
     public static String formatPath(String pathStr, boolean isEndWithSeparator) {
         pathStr = formatPath(pathStr);
-        pathStr = pathStr + File.separator;
+        if (isEndWithSeparator || pathStr.isEmpty() || (File.separatorChar == '\\' && pathStr.matches("[A-Za-z]:"))) {
+            pathStr = pathStr + File.separator;
+        }
         return pathStr;
     }
 
